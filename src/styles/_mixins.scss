@@ -1,0 +1,54 @@
+// =============================================================================
+// Palette — SCSS mixins (mobile-first helpers)
+// =============================================================================
+
+// Mobile-first media query. Pass a breakpoint variable from _tokens.scss.
+//   @include up($bp-md) { ... }
+@mixin up($bp) {
+  @media (min-width: $bp) {
+    @content;
+  }
+}
+
+// Visible keyboard focus ring (gold), suppressed for mouse users.
+@mixin focus-ring {
+  outline: none;
+  &:focus-visible {
+    outline: 2px solid var(--pm-gold);
+    outline-offset: 2px;
+  }
+}
+
+// Single-line truncation with ellipsis.
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Clamp text to N lines.
+@mixin line-clamp($lines) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// Reset a <button> to a bare interactive element.
+@mixin button-reset {
+  appearance: none;
+  border: none;
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+// Respect users who prefer reduced motion.
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}

@@ -1,0 +1,102 @@
+// =============================================================================
+// Palette — global styles & reset
+// _tokens and _mixins are auto-injected via vite.config.ts additionalData.
+// =============================================================================
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: $font-sans;
+  font-size: $text-base;
+  line-height: 1.5;
+  color: var(--pm-text);
+  background-color: var(--pm-surface-1);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  // Account for iOS safe areas (notch / home indicator) — mobile-first.
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+#app {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font-family: inherit;
+}
+
+// Thin, dark scrollbars to match the theme.
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--pm-surface-3) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--pm-surface-3);
+  border-radius: $radius-pill;
+}
+
+// Shared layout container — mobile-first single column, capped on large screens.
+.pm-container {
+  width: 100%;
+  max-width: $content-max;
+  margin: 0 auto;
+  padding-left: $space-4;
+  padding-right: $space-4;
+
+  @include up($bp-md) {
+    padding-left: $space-5;
+    padding-right: $space-5;
+  }
+}
+
+// Visually hidden but available to screen readers.
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
